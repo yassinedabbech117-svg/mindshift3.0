@@ -26,12 +26,99 @@ GROQ_MODEL = os.environ.get("GROQ_MODEL", "qwen/qwen3.8-27b").strip()
 MAX_IMAGES_PER_REQUEST = 3
 
 st.set_page_config(page_title="MindShift — Recommandation de LLM", page_icon="🌱", layout="wide")
-st.title("🌱 MindShift — Recommander un LLM")
-st.markdown(
-    "Décris la tâche et sélectionne tes besoins. Seules les annexes correspondant à ces besoins "
-    "seront transmises à Groq depuis le projet MindShift."
-)
+st.markdown("""
+<style>
+:root { --night:#070b16; --panel:#0c1425; --cyan:#40e9ff; --violet:#a84cff; --text:#edf7ff; }
+[data-testid="stAppViewContainer"] {
+    background:
+      radial-gradient(ellipse at 12% 8%, rgba(18,184,255,.15), transparent 34rem),
+      radial-gradient(ellipse at 88% 18%, rgba(151,61,255,.16), transparent 32rem),
+      linear-gradient(145deg,#050913 0%,#091122 55%,#080c19 100%);
+    color:var(--text);
+}
+[data-testid="stHeader"] { background:transparent; }
+.main .block-container { max-width:1120px; padding-top:1.7rem; padding-bottom:3rem; }
+.mindshift-hero {
+    position:relative; overflow:hidden; margin:.25rem 0 1.7rem; padding:2rem 2.2rem;
+    border:1px solid rgba(67,220,255,.42); border-radius:22px;
+    background:
+      radial-gradient(circle at 82% 12%, rgba(116,56,255,.2), transparent 17rem),
+      linear-gradient(115deg,rgba(8,18,34,.97),rgba(9,18,38,.94));
+    box-shadow:0 0 28px rgba(37,198,255,.13), inset 0 0 32px rgba(61,107,255,.06);
+}
+.mindshift-hero::after {
+    content:""; position:absolute; width:210px; height:210px; right:-55px; top:-95px;
+    border:1px solid rgba(64,233,255,.45); border-radius:50%;
+    box-shadow:0 0 0 20px rgba(64,233,255,.06),0 0 0 42px rgba(168,76,255,.06),
+      0 0 35px rgba(64,233,255,.2); pointer-events:none;
+}
+.mindshift-kicker {
+    margin:0 0 .65rem; color:#63efff; font-size:.76rem; font-weight:700;
+    letter-spacing:.16em; text-transform:uppercase; text-shadow:0 0 12px rgba(64,233,255,.5);
+}
+.mindshift-hero h1 {
+    position:relative; z-index:1; margin:0; color:#f4f8ff;
+    font-size:clamp(2rem,4vw,3rem); letter-spacing:-.035em; line-height:1.12;
+    text-shadow:0 0 24px rgba(73,210,255,.19);
+}
+.mindshift-hero p { position:relative; z-index:1; max-width:720px; margin:.8rem 0 0;
+    color:#bdcce2; font-size:1.02rem; line-height:1.65; }
+[data-testid="stMarkdownContainer"], [data-testid="stMarkdownContainer"] p { color:#dce7f5; }
+h2,h3 { color:#e9f4ff !important; }
+section[data-testid="stSidebar"] {
+    background:linear-gradient(160deg,#080e1c,#0c1427 60%,#101127);
+    border-right:1px solid rgba(64,233,255,.22);
+}
+section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"],
+section[data-testid="stSidebar"] label,
+section[data-testid="stSidebar"] p,
+section[data-testid="stSidebar"] h1,
+section[data-testid="stSidebar"] h2,
+section[data-testid="stSidebar"] h3 { color:#e5efff; }
+section[data-testid="stSidebar"] [data-testid="stCaptionContainer"] { color:#9cadc7; }
+[data-testid="stTextArea"] textarea,[data-testid="stTextInput"] input {
+    border:1px solid #263c56; border-radius:12px; background:#0b1424; color:#f2f8ff;
+    box-shadow:inset 0 0 16px rgba(27,131,190,.06);
+}
+[data-testid="stTextArea"] textarea:focus,[data-testid="stTextInput"] input:focus {
+    border-color:#45dff5; box-shadow:0 0 0 2px rgba(64,233,255,.17),0 0 18px rgba(64,233,255,.12);
+}
+[data-baseweb="select"] > div {
+    border-color:#263c56; border-radius:12px; background:#0b1424; color:#f2f8ff;
+}
+[data-baseweb="tag"] { border:1px solid rgba(64,233,255,.35); background:rgba(29,153,190,.2); }
+div.stButton > button[kind="primary"] {
+    min-height:3.15rem; border:1px solid rgba(128,244,255,.75); border-radius:12px;
+    background:linear-gradient(100deg,#0baac7,#5864ed 62%,#9746e8); color:#fff;
+    font-weight:750; letter-spacing:.025em;
+    box-shadow:0 0 20px rgba(34,208,255,.25),0 8px 24px rgba(25,9,74,.35);
+    transition:transform .16s ease,box-shadow .16s ease,filter .16s ease;
+}
+div.stButton > button[kind="primary"]:hover:not(:disabled) {
+    transform:translateY(-2px); filter:brightness(1.12);
+    box-shadow:0 0 28px rgba(64,233,255,.38),0 10px 28px rgba(92,54,210,.3);
+}
+div.stButton > button[kind="primary"]:focus-visible { outline:2px solid #b47aff; outline-offset:3px; }
+[data-testid="stAlert"],[data-testid="stExpander"] { border-radius:12px; }
+[data-testid="stAlert"] { border:1px solid rgba(64,233,255,.2); background:rgba(12,24,42,.78); }
+[data-testid="stExpander"] { border:1px solid rgba(74,162,195,.25); background:rgba(10,17,31,.62); }
+hr { border-color:rgba(78,192,222,.22); }
+::selection { background:rgba(64,233,255,.32); }
+@media(max-width:700px) {
+    .main .block-container { padding:1rem 1rem 2.5rem; }
+    .mindshift-hero { padding:1.45rem; border-radius:17px; }
+    .mindshift-hero::after { right:-125px; }
+}
+</style>
+""", unsafe_allow_html=True)
 
+st.markdown("""
+<div class="mindshift-hero">
+    <div class="mindshift-kicker">MindShift · IA plus responsable</div>
+    <h1>Choisir un modèle adapté à ta tâche</h1>
+    <p>Décris ton besoin et tes priorités. MindShift compare les annexes pertinentes pour éclairer le compromis entre qualité, rapidité et impact environnemental.</p>
+</div>
+""", unsafe_allow_html=True)
 
 def get_api_key() -> str:
     """Read the administrator-configured Groq key without requesting it from app users."""

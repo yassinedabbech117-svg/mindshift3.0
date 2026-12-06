@@ -47,3 +47,4 @@ build/
 dist/
 *.egg-info/
 **/secrets.local.toml
+ml_results/results/cluster_plots/*_models_monthly_clusters.png

@@ -1,0 +1,148 @@
+{
+  "rows": 59926,
+  "columns": [
+    "SnapshotDate",
+    "Model",
+    "API ID",
+    "Company",
+    "Size",
+    "ContextWindow",
+    "length",
+    "Query Length",
+    "Artificial Analysis Intelligence Index",
+    "GPQA Diamond (Scientific Reasoning)",
+    "Humanity's Last Exam (Reasoning & Knowledge)",
+    "MMLU-Pro (Reasoning & Knowledge)",
+    "MMMU-Pro (Visual Reasoning)",
+    "CritPt (Physics Reasoning)",
+    "LiveCodeBench (Coding)",
+    "SciCode (Coding)",
+    "HumanEval (Coding)",
+    "Terminal-Bench Hard (Agentic Coding & Terminal Use)",
+    "𝜏²-Bench Telecom (Agentic Tool Use)",
+    "APEX-Agents-AA",
+    "GDPval-AA",
+    "AIME 2024 (Competition Math)",
+    "AIME 2025 (Competition Math)",
+    "Math 500 (Competition Math)",
+    "IFBench (Instruction Following)",
+    "AA-LCR (Long Context Reasoning)",
+    "AA-OmniscienceAccuracy",
+    "AA-OmniscienceNon-HallucinationRate",
+    "ArtificialAnalysisOmniscience Index",
+    "Chatbot Arena",
+    "profil_performance",
+    "profil_infrastructure",
+    "consommation_energetique",
+    "empreinte_carbone",
+    "consommation_eau"
+  ],
+  "quality_missing_values": {
+    "Artificial Analysis Intelligence Index": 15931,
+    "GPQA Diamond (Scientific Reasoning)": 7723,
+    "Humanity's Last Exam (Reasoning & Knowledge)": 7723,
+    "MMLU-Pro (Reasoning & Knowledge)": 46857,
+    "MMMU-Pro (Visual Reasoning)": 13135,
+    "CritPt (Physics Reasoning)": 13135,
+    "LiveCodeBench (Coding)": 7723,
+    "SciCode (Coding)": 7723,
+    "HumanEval (Coding)": 53691,
+    "Terminal-Bench Hard (Agentic Coding & Terminal Use)": 2018,
+    "𝜏²-Bench Telecom (Agentic Tool Use)": 1643,
+    "APEX-Agents-AA": 35406,
+    "GDPval-AA": 20792,
+    "AIME 2024 (Competition Math)": 53353,
+    "AIME 2025 (Competition Math)": 7723,
+    "Math 500 (Competition Math)": 53301,
+    "IFBench (Instruction Following)": 7723,
+    "AA-LCR (Long Context Reasoning)": 1865,
+    "AA-OmniscienceAccuracy": 20792,
+    "AA-OmniscienceNon-HallucinationRate": 20792,
+    "ArtificialAnalysisOmniscience Index": 14971,
+    "Chatbot Arena": 59540
+  },
+  "cluster_label_missing_values": {
+    "profil_performance": 0,
+    "profil_infrastructure": 0,
+    "consommation_energetique": 5,
+    "empreinte_carbone": 5,
+    "consommation_eau": 5
+  },
+  "cluster_label_counts": {
+    "profil_performance": [
+      {
+        "label": "Faible latence, haut débit",
+        "rows": 52463
+      },
+      {
+        "label": "Latence élevée, débit modéré",
+        "rows": 7463
+      }
+    ],
+    "profil_infrastructure": [
+      {
+        "label": "Forte puissance, faible utilisation GPU",
+        "rows": 54974
+      },
+      {
+        "label": "Faible puissance, utilisation GPU élevée",
+        "rows": 4952
+      }
+    ],
+    "consommation_energetique": [
+      {
+        "label": "Faible consommation énergétique",
+        "rows": 40946
+      },
+      {
+        "label": "Consommation énergétique modérée",
+        "rows": 14730
+      },
+      {
+        "label": "Forte consommation énergétique",
+        "rows": 4245
+      },
+      {
+        "label": "",
+        "rows": 5
+      }
+    ],
+    "empreinte_carbone": [
+      {
+        "label": "Faible empreinte carbone",
+        "rows": 49145
+      },
+      {
+        "label": "Empreinte carbone modérée",
+        "rows": 9076
+      },
+      {
+        "label": "Forte empreinte carbone",
+        "rows": 1700
+      },
+      {
+        "label": "",
+        "rows": 5
+      }
+    ],
+    "consommation_eau": [
+      {
+        "label": "Faible consommation d’eau",
+        "rows": 44489
+      },
+      {
+        "label": "Consommation d’eau modérée",
+        "rows": 12703
+      },
+      {
+        "label": "Forte consommation d’eau",
+        "rows": 2729
+      },
+      {
+        "label": "",
+        "rows": 5
+      }
+    ]
+  },
+  "output": "c:\\Users\\user\\Desktop\\mindshift\\ml_results\\recommendation_dataset.csv"
+}

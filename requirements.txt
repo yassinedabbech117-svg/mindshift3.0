@@ -1,0 +1,12 @@
+# Python >= 3.11
+numpy>=1.26
+pandas>=2.2
+scikit-learn>=1.5
+joblib>=1.4
+threadpoolctl>=3.5
+matplotlib>=3.8
+ipykernel>=6.29
+nbformat>=5.10
+streamlit>=1.40
+requests>=2.31
+openpyxl>=3.1

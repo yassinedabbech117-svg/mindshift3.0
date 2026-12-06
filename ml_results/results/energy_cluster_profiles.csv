@@ -1,0 +1,4 @@
+consommation_energetique,model_rows,Energy Consumption of 1 Billion Prompts (Wh),Energy Consumption of 50 Billion Prompts (Wh),Energy Consumption of 100 Billion Prompts (Wh)
+Consommation énergétique modérée,14730,10153140402.912064,507657020145.91156,154620390267.22684
+Faible consommation énergétique,40946,2235058582.19858,111752929109.83688,37204296861.03286
+Forte consommation énergétique,4245,23460944253.37523,1173047212669.4504,410824396883.2543

@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environnements locaux
+.venv/
+venv/
+env/
+ENV/
+.python-version
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+**/.streamlit/secrets.toml
+**/secrets.toml
+
+# Jupyter
+.ipynb_checkpoints/
+.ipython/
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Generated preprocessing/model artifacts (rebuild from source)
+preprocessed_data/*.csv
+ml_results/cleaned_data/
+ml_results/models/
+ml_results/recommendation_dataset*.csv
+ml_results/results/*_assignments.csv
+
+# Keep application-required quality and daily plot assets; omit bulky model-by-model exports
+ml_results/results/cluster_plots/*.zip
+ml_results/results/cluster_plots/per_model_daily_named/
+ml_results/results/cluster_plots/evolution_journaliere_clusters_par_modele/
+
+# Build/package artifacts
+build/
+dist/
+*.egg-info/
+**/secrets.local.toml

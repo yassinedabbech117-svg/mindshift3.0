@@ -1,0 +1,4 @@
+consommation_eau,model_rows,Water Consumption of 1 Billion Prompts (L),Water Consumption of 50 Billion Prompts (L),Water Consumption of 100 Billion Prompts (L)
+Consommation d’eau modérée,12703,58206037.63514386,2910301881.750351,5820603763.505228
+Faible consommation d’eau,44489,11219207.237653475,560960361.8835031,1121920723.7640333
+Forte consommation d’eau,2729,140741700.5136373,7037085025.716739,14074170051.374521
